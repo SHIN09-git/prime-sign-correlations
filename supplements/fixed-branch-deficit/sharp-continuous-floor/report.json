@@ -1,0 +1,79 @@
+{
+  "start": 4563402752,
+  "end": 549755813888,
+  "rows": [
+    {
+      "k": 32,
+      "parameters": 240,
+      "rectangles": 773652719,
+      "min_surplus_over_cut": -145,
+      "refined": 4164
+    },
+    {
+      "k": 33,
+      "parameters": 256,
+      "rectangles": 1077936383,
+      "min_surplus_over_cut": 328,
+      "refined": 0
+    },
+    {
+      "k": 34,
+      "parameters": 256,
+      "rectangles": 673710335,
+      "min_surplus_over_cut": 531,
+      "refined": 0
+    },
+    {
+      "k": 35,
+      "parameters": 128,
+      "rectangles": 135266431,
+      "min_surplus_over_cut": 1144,
+      "refined": 0
+    },
+    {
+      "k": 36,
+      "parameters": 128,
+      "rectangles": 202899583,
+      "min_surplus_over_cut": 2752,
+      "refined": 0
+    },
+    {
+      "k": 37,
+      "parameters": 128,
+      "rectangles": 270532735,
+      "min_surplus_over_cut": 4668,
+      "refined": 0
+    },
+    {
+      "k": 38,
+      "parameters": 128,
+      "rectangles": 405799039,
+      "min_surplus_over_cut": 9614,
+      "refined": 0
+    }
+  ],
+  "total_rectangles": 3539797225,
+  "detail": {
+    "clusters": 6,
+    "candidate_starts": 80183,
+    "right_event_tests": 8295456,
+    "distinct_interior_counts": 2462,
+    "least_right_edge_margin": 16,
+    "witness": {
+      "left": 9543624793,
+      "right": 9550895093,
+      "gap": 7270300,
+      "strict_interior_count": 66688,
+      "left_multiplicity": 2,
+      "right_multiplicity": 1
+    },
+    "X_limit": [
+      "4774964494.19140279378871940635938387663302",
+      "4774964494.19140279378871940635938387663303"
+    ],
+    "sharp_ratio": [
+      "4.55601388706901762559995037",
+      "4.55601388706901762559995038"
+    ]
+  }
+}

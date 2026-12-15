@@ -1,0 +1,82 @@
+{
+  "32": {
+    "lo": 4294967296,
+    "g": 2048,
+    "n": 2103440,
+    "srcg": 16384,
+    "raw": "08d8a1e51cbae263fe497797fc7a93e6a282ff994e8a28e764fd6a4eb0fbdbc6",
+    "merged": "e7b6a1b53856165eb222a2ab5bedef3d634816da09bf583d331cfea818ad710d",
+    "pairs": 41388465,
+    "total_bins": 262930
+  },
+  "33": {
+    "lo": 8589934592,
+    "g": 2048,
+    "n": 4203600,
+    "srcg": 16384,
+    "raw": "6366a694b8d25427a4fa1d998c0e029b954009eca4af91114cf561211e4bbb34",
+    "merged": "4f41b1030d942271d301d0aeb1ae719e2a2decb841c96b2a93ea9c711670b38a",
+    "pairs": 78033722,
+    "total_bins": 525450
+  },
+  "34": {
+    "lo": 17179869184,
+    "g": 4096,
+    "n": 4201168,
+    "srcg": 32768,
+    "raw": "a2e31b92ea1e4fcef40070fb2b0506f160e5994154b7c644207eff7fe19e3844",
+    "merged": "f6e28c8b2a34bb9bf605f38ef19525bdf9ed3023982c510a880ae9a982932951",
+    "pairs": 147406841,
+    "total_bins": 525146
+  },
+  "35": {
+    "lo": 34359738368,
+    "g": 8192,
+    "n": 4199368,
+    "srcg": 32768,
+    "raw": "056fcba6bd1788d658b638985fec46c6476bf210ae81722f88bc26f58d61c176",
+    "merged": "956a711b8a3d8aad91d7fc3efb3bce75bb2e54e8aacaf17aacc42638129c284d",
+    "pairs": 278850097,
+    "total_bins": 1049842
+  },
+  "36": {
+    "lo": 68719476736,
+    "g": 16384,
+    "n": 4198036,
+    "srcg": 65536,
+    "raw": "a5442a48e18a3545c92b0d3c1dfddc7dbca412891153c6416e543d9688e819ab",
+    "merged": "4eb856cc2acb2992a9d35d73fc00bda5d0d51dfe1f3ed8f8edd4d944d8fa9db7",
+    "pairs": 528446563,
+    "total_bins": 1049509
+  },
+  "37": {
+    "lo": 137438953472,
+    "g": 32768,
+    "n": 4197048,
+    "srcg": 65536,
+    "raw": "0976719fd99da055c4185c9e93678c7e733da032dbd2c45cc9edae4f8cfc4181",
+    "merged": "68aad43c7e3ab13fa5a7a9eb86f6703e486b849b587f276d3f51367965679bbb",
+    "pairs": 1002901807,
+    "total_bins": 2098524
+  },
+  "38": {
+    "lo": 274877906944,
+    "g": 65536,
+    "n": 4196322,
+    "srcg": 131072,
+    "raw": "b4847d37497dc3dd6c8cc6638942ef0eb0eaa2c5c3c95f8b10980bd9a4f4a3de",
+    "merged": "70b94daddb47f1bc655c16ccd094e86097f99926c5a7999dd4ef4508a8eb0447",
+    "pairs": 1905908342,
+    "total_bins": 2098161
+  },
+  "39": {
+    "lo": 549755813888,
+    "g": 131072,
+    "n": 4195786,
+    "srcg": 131072,
+    "raw": "cb0975e7ca8e1e92b6d1b75340bf49be9ff31f82eeafb9d16375aef94d2592c2",
+    "merged": "cb0975e7ca8e1e92b6d1b75340bf49be9ff31f82eeafb9d16375aef94d2592c2",
+    "pairs": 3626840906,
+    "total_bins": 4195786
+  }
+}
