@@ -14,9 +14,15 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 START = 17 << 28
-ALPHA, DEN = 4556014, 10**6   # auxiliary threshold, NOT the sharp value
-P, Q, CNT = 9543624793, 9550895093, 66688
-GAP = Q-P
+ALPHA, DEN = 4556037, 10**6   # auxiliary threshold, NOT the sharp value
+# In increasing order of the independently enclosed critical coefficient.
+# (interior count, left event, right event)
+EXCEPTIONS = ((66688, 9543624793, 9550895093),
+              (66687, 9543624793, 9550894963),
+              (66668, 9543616471, 9550884151),
+              (66689, 9543624793, 9550895191),
+              (66690, 9543624793, 9550895309))
+STRIP = 45
 S, N = 10**72, 86
 
 
@@ -78,12 +84,15 @@ def decimal(n,d,precision,up=False):
     return f"{v//u}.{v%u:0{precision}d}"
 
 
-def isolate():
+def isolate(count,left,right):
+    gap = right-left
     v = 10**32
-    lo,hi = 4774964494*v,4774964495*v
+    lo,hi = 4771820000*v,4776000000*v
+    require(START*v<lo and hi<left*v and (left+STRIP)*v<2*lo,"witness interior")
+    require(scales(lo//v)[1]<gap-STRIP,"strip interior")
     def side(n):
         a,b = logs(n,v)
-        t = GAP*GAP*v*S**3
+        t = gap*gap*v*S**3
         if n*b**3<t: return -1
         if n*a**3>t: return 1
         raise ArithmeticError("root precision")
@@ -94,13 +103,14 @@ def isolate():
             hi = mid
         else:
             lo = mid
-    require(START*v<lo<hi<(1<<33)*v and hi<P*v<2*lo,"witness interior")
     a,b = logs(lo,v)[0],logs(hi,v)[1]
-    require(2*CNT*a*a>9*GAP*S*S and
-            DEN*CNT*b*b<ALPHA*GAP*S*S,"coefficient bracket")
+    require(2*count*a*a>9*gap*S*S and
+            DEN*count*b*b<ALPHA*gap*S*S,"coefficient bracket")
+    require((count+1)*DEN*a*a>ALPHA*gap*S*S,"one-label margin")
+    require(above_aux(count,gap-STRIP),"height localization")
     return {"X_limit":[decimal(lo,v,32),decimal(hi,v,32)],
-            "sharp_ratio":[decimal(CNT*a*a,GAP*S*S,26),
-                           decimal(CNT*b*b,GAP*S*S,26,True)]}
+            "critical_ratio":[decimal(count*a*a,gap*S*S,26),
+                              decimal(count*b*b,gap*S*S,26,True)]}
 
 
 def load_band(f,z):
@@ -211,18 +221,13 @@ def groups(rectangles):
 def refine(rectangles):
     maxgap = np.zeros(200000,dtype=np.int64)
     starts = events = 0
-    match = None
+    found = set()
+    targets = {c:(p,q) for c,p,q in EXCEPTIONS}
+    remaining_max = {c:0 for c in targets}
     min_margin = None
     blocks = groups(rectangles)
     for lo,hi,items in blocks:
         pos,cum = individual(lo,hi)
-        if lo<=P and Q<=hi:
-            a,b = np.searchsorted(pos,[P,Q])
-            require(pos[a]==P and pos[b]==Q,"witness endpoints")
-            require(cum[b]-cum[a+1]==CNT,"witness count")
-            match = {"left":P,"right":Q,"gap":GAP,"strict_interior_count":CNT,
-                     "left_multiplicity":int(cum[a+1]-cum[a]),
-                     "right_multiplicity":int(cum[b+1]-cum[b])}
         for A,B,u,v in items:
             h0 = scales(max(A,u//2))[0]
             hB,upper,cut = scales(B)
@@ -245,15 +250,24 @@ def refine(rectangles):
                 require(0<counts[0] and counts[-1]<len(maxgap),"count range")
                 # Distinct right coordinates, so these counts strictly increase.
                 maxgap[counts] = np.maximum(maxgap[counts],pos[j:k]-m)
+                for c,(p,q) in targets.items():
+                    if counts[0]<=c<=counts[-1]:
+                        r = int(j)+int(np.searchsorted(counts,c))
+                        if cum[r]-cum[i]==c:
+                            if (m,pos[r])==(p,q):
+                                found.add(c)
+                            else:
+                                remaining_max[c]=max(remaining_max[c],int(pos[r]-m))
                 events+=int(k-j)
-    require(match is not None and maxgap[CNT]==GAP,"sharp pair")
+    require(found==set(targets),"exceptional events")
     for count in np.flatnonzero(maxgap):
-        if count!=CNT:
-            require(above_aux(int(count),int(maxgap[count])),
-                    ("event comparison",count,maxgap[count]))
+        gap = remaining_max.get(int(count),int(maxgap[count]))
+        if gap:
+            require(above_aux(int(count),gap),("unresolved event",count,gap))
     return {"clusters":len(blocks),"candidate_starts":starts,"right_event_tests":events,
             "distinct_interior_counts":int(np.count_nonzero(maxgap)),
-            "least_right_edge_margin":min_margin, "witness":match, **isolate()}
+            "least_right_edge_margin":min_margin, "excepted_count_other_max_gaps":remaining_max,
+            "critical_events":witness()}
 
 
 def verify(directory,stop):
@@ -276,11 +290,32 @@ def verify(directory,stop):
 
 
 def witness():
-    pos,cum = individual(P,Q)
-    require(pos[0]==P and pos[-1]==Q, "endpoints")
-    require(cum[-2]-cum[1]==CNT and cum[1]==2 and cum[-1]-cum[-2]==1,"interior")
-    return {"left":P,"right":Q,"gap":GAP,"strict_interior_count":CNT,
-            "left_multiplicity":2,"right_multiplicity":1,**isolate()}
+    # One local uncompressed sieve covers all five event pairs.
+    lo=min(p for c,p,q in EXCEPTIONS)
+    hi=max(q for c,p,q in EXCEPTIONS)
+    pos,cum = individual(lo,hi)
+    out=[]
+    gaps=[]
+    for count,left,right in EXCEPTIONS:
+        i,j = np.searchsorted(pos,[left,right])
+        require(pos[i]==left and pos[j]==right,"endpoints")
+        require(cum[j]-cum[i+1]==count,"interior count")
+        require(pos[i+1]-left>STRIP and right-pos[j-1]>STRIP,"local event gaps")
+        gap=right-left
+        require(all(abs(prior-gap)>STRIP for prior in gaps),"strip disjointness")
+        gaps.append(gap)
+        row={"left":left,"right":right,"gap":gap,"interior":count,
+             "left_multiplicity":int(cum[i+1]-cum[i]),
+             "right_multiplicity":int(cum[j+1]-cum[j]),
+             "next_left_distance":int(pos[i+1]-left),
+             "previous_right_distance":int(right-pos[j-1]),
+             **isolate(count,left,right)}
+        if out:
+            # Positive decimals have the same integer part and precision.
+            require(out[-1]["critical_ratio"][1]<row["critical_ratio"][0],
+                    "coefficient ordering")
+        out.append(row)
+    return out
 
 
 if __name__=="__main__":
@@ -288,6 +323,6 @@ if __name__=="__main__":
         print(json.dumps(witness(),indent=2))
         sys.exit(0)
     directory = Path(sys.argv[1]) if len(sys.argv)>1 else HERE/"data"
-    stop = int(sys.argv[2]) if len(sys.argv)>2 else 39
-    if not 33<=stop<=39: raise SystemExit("stop must be between 33 and 39")
+    stop = int(sys.argv[2]) if len(sys.argv)>2 else 40
+    if not 33<=stop<=40: raise SystemExit("stop must be between 33 and 40")
     print(json.dumps(verify(directory,stop),indent=2))

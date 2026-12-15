@@ -1,26 +1,26 @@
 {
   "start": 4563402752,
-  "end": 549755813888,
+  "end": 1099511627776,
   "rows": [
     {
       "k": 32,
       "parameters": 240,
       "rectangles": 773652719,
       "min_surplus_over_cut": -145,
-      "refined": 4164
+      "refined": 4178
     },
     {
       "k": 33,
       "parameters": 256,
       "rectangles": 1077936383,
-      "min_surplus_over_cut": 328,
+      "min_surplus_over_cut": 327,
       "refined": 0
     },
     {
       "k": 34,
       "parameters": 256,
       "rectangles": 673710335,
-      "min_surplus_over_cut": 531,
+      "min_surplus_over_cut": 530,
       "refined": 0
     },
     {
@@ -34,46 +34,136 @@
       "k": 36,
       "parameters": 128,
       "rectangles": 202899583,
-      "min_surplus_over_cut": 2752,
+      "min_surplus_over_cut": 2751,
       "refined": 0
     },
     {
       "k": 37,
       "parameters": 128,
       "rectangles": 270532735,
-      "min_surplus_over_cut": 4668,
+      "min_surplus_over_cut": 4666,
       "refined": 0
     },
     {
       "k": 38,
       "parameters": 128,
       "rectangles": 405799039,
-      "min_surplus_over_cut": 9614,
+      "min_surplus_over_cut": 9611,
+      "refined": 0
+    },
+    {
+      "k": 39,
+      "parameters": 128,
+      "rectangles": 541065343,
+      "min_surplus_over_cut": 14521,
       "refined": 0
     }
   ],
-  "total_rectangles": 3539797225,
+  "total_rectangles": 4080862568,
   "detail": {
     "clusters": 6,
-    "candidate_starts": 80183,
-    "right_event_tests": 8295456,
+    "candidate_starts": 80440,
+    "right_event_tests": 8326017,
     "distinct_interior_counts": 2462,
     "least_right_edge_margin": 16,
-    "witness": {
-      "left": 9543624793,
-      "right": 9550895093,
-      "gap": 7270300,
-      "strict_interior_count": 66688,
-      "left_multiplicity": 2,
-      "right_multiplicity": 1
+    "excepted_count_other_max_gaps": {
+      "66688": 7269908,
+      "66687": 7269810,
+      "66668": 7267639,
+      "66689": 7270220,
+      "66690": 7270350
     },
-    "X_limit": [
-      "4774964494.19140279378871940635938387663302",
-      "4774964494.19140279378871940635938387663303"
-    ],
-    "sharp_ratio": [
-      "4.55601388706901762559995037",
-      "4.55601388706901762559995038"
+    "critical_events": [
+      {
+        "left": 9543624793,
+        "right": 9550895093,
+        "gap": 7270300,
+        "interior": 66688,
+        "left_multiplicity": 2,
+        "right_multiplicity": 1,
+        "next_left_distance": 706,
+        "previous_right_distance": 130,
+        "X_limit": [
+          "4774964494.19140279378871940635938387663302",
+          "4774964494.19140279378871940635938387663303"
+        ],
+        "critical_ratio": [
+          "4.55601388706901762559995037",
+          "4.55601388706901762559995038"
+        ]
+      },
+      {
+        "left": 9543624793,
+        "right": 9550894963,
+        "gap": 7270170,
+        "interior": 66687,
+        "left_multiplicity": 2,
+        "right_multiplicity": 1,
+        "next_left_distance": 706,
+        "previous_right_distance": 312,
+        "X_limit": [
+          "4774813992.40128106931145268738082247417808",
+          "4774813992.40128106931145268738082247417809"
+        ],
+        "critical_ratio": [
+          "4.55601414796410271042839595",
+          "4.55601414796410271042839596"
+        ]
+      },
+      {
+        "left": 9543616471,
+        "right": 9550884151,
+        "gap": 7267680,
+        "interior": 66668,
+        "left_multiplicity": 1,
+        "right_multiplicity": 1,
+        "next_left_distance": 336,
+        "previous_right_distance": 582,
+        "X_limit": [
+          "4771931705.32520792179948595608031751393153",
+          "4771931705.32520792179948595608031751393154"
+        ],
+        "critical_ratio": [
+          "4.55602969468457391482268735",
+          "4.55602969468457391482268736"
+        ]
+      },
+      {
+        "left": 9543624793,
+        "right": 9550895191,
+        "gap": 7270398,
+        "interior": 66689,
+        "left_multiplicity": 2,
+        "right_multiplicity": 1,
+        "next_left_distance": 706,
+        "previous_right_distance": 98,
+        "X_limit": [
+          "4775077950.76061941231579648016804035192905",
+          "4775077950.76061941231579648016804035192906"
+        ],
+        "critical_ratio": [
+          "4.55603050714998120870504849",
+          "4.55603050714998120870504850"
+        ]
+      },
+      {
+        "left": 9543624793,
+        "right": 9550895309,
+        "gap": 7270516,
+        "interior": 66690,
+        "left_multiplicity": 2,
+        "right_multiplicity": 1,
+        "next_left_distance": 706,
+        "previous_right_distance": 118,
+        "X_limit": [
+          "4775214563.29857404623255116070967694277467",
+          "4775214563.29857404623255116070967694277468"
+        ],
+        "critical_ratio": [
+          "4.55603657654688594454150235",
+          "4.55603657654688594454150236"
+        ]
+      }
     ]
   }
 }

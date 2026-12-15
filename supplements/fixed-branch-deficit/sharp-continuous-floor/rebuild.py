@@ -23,12 +23,12 @@ if __name__=="__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("--dir",type=Path,default=HERE/"data")
     p.add_argument("--from-k",type=int,default=32)
-    p.add_argument("--to-k",type=int,default=39)
-    p.add_argument("--odd-through",type=int,default=34,
+    p.add_argument("--to-k",type=int,default=40)
+    p.add_argument("--odd-through",type=int,default=40,
                    help="also run the independent odd-coordinate sieve up to this k")
     a = p.parse_args()
-    if not 32<=a.from_k<=a.to_k<=39:
-        p.error("require 32 <= from-k <= to-k <= 39")
+    if not 32<=a.from_k<=a.to_k<=40:
+        p.error("require 32 <= from-k <= to-k <= 40")
     z = json.loads((HERE/"bands.json").read_text())
     a.dir.mkdir(parents=True,exist_ok=True)
     for k in range(a.from_k,a.to_k+1):

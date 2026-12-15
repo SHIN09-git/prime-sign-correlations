@@ -78,5 +78,15 @@
     "merged": "cb0975e7ca8e1e92b6d1b75340bf49be9ff31f82eeafb9d16375aef94d2592c2",
     "pairs": 3626840906,
     "total_bins": 4195786
+  },
+  "40": {
+    "lo": 1099511627776,
+    "g": 262144,
+    "n": 4198400,
+    "srcg": 262144,
+    "raw": "84aa11577cd5f35a7b1329d56b1416987e2b166ff27f7af4d0b581dc69f27954",
+    "merged": "84aa11577cd5f35a7b1329d56b1416987e2b166ff27f7af4d0b581dc69f27954",
+    "pairs": 6915088895,
+    "total_bins": 4198400
   }
 }

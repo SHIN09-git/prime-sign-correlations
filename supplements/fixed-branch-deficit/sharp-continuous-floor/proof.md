@@ -1,4 +1,4 @@
-# A sharp continuous floor for the fixed branches $(p,6p-1)$ and $(p,6p+1)$
+# A sharp continuous floor and the first five deficit components for the fixed branches $(p,6p-1)$ and $(p,6p+1)$
 
 ## 1. A finite theorem
 
@@ -23,7 +23,7 @@ where $X_0>1$ is unique. Then
 
 $$
 \boxed{\displaystyle
-\inf_{\substack{A_0\le X\le 2^{39}\\ X\le t\le 2X}}
+\inf_{\substack{A_0\le X\le 2^{40}\\ X\le t\le 2X}}
  \frac{P(t,H(X))}{\mu(X)}
 =\frac{66688}{\mu(X_0)}=:\alpha_*.}
 \tag{1}
@@ -77,8 +77,8 @@ bound over all other windows.
 
 ## 3. Coarse cover
 
-Let the auxiliary rational $\alpha=4556014/10^6$ be **slightly
-larger** than $\alpha_*$. The main dyadic bands for $X$ are split
+Let the auxiliary rational $\alpha=4556037/10^6$ be **slightly
+larger** than $\alpha_*$; this is $\bar\alpha$ in §7. The main dyadic bands for $X$ are split
 into 256 equal closed cells per octave up to $2^{35}$, and 128
 thereafter, starting at $A_0$ on the first grid. For a parameter cell
 $[A,B]$ it suffices to consider starts in $[A,2B]$. These meet only
@@ -87,11 +87,11 @@ For each intersected band $[2^j,2^{j+1}]$ use all covering start
 bins $[u,u+g]$ from the grid below, truncating the index at the
 last bin for the endpoint $2^{j+1}$.
 
-| $j$ | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| $g$ | 2048 | 2048 | 4096 | 32768 | 65536 | 65536 | 131072 | 131072 |
+| $j$ | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $g$ | 2048 | 2048 | 4096 | 32768 | 65536 | 65536 | 131072 | 131072 | 262144 |
 
-The fine counts for $j\ge35$ are aggregated to the historical grid
+The fine counts for $j\ge35$ are aggregated to the indicated cover grid
 for the cover. Let $h_A\le\lfloor H(A)\rfloor$ be the integer lower
 bound certified in §5, $d=\lfloor h_A/g\rfloor$.
 Since $H,\mu$ are increasing here, and
@@ -109,8 +109,8 @@ finished when this sum exceeds $\alpha\mu(B)$ by the integer test
 of §5.
 
 The program [verify.py](verify.py) performs this calculation with
-integer prefix sums and finds 4,164 inconclusive rectangles among
-3,539,797,225 tested rectangles. These are not counterexamples.
+integer prefix sums and finds 4,178 inconclusive rectangles among
+4,080,862,568 tested rectangles. These are not counterexamples.
 They all belong to the first octave and are processed as follows.
 
 ## 4. Exact event reduction for the unresolved rectangles
@@ -150,13 +150,17 @@ no zero-count event occurs.
 
 The unresolved data are re-sieved on six merged ordinary integer
 intervals, including the full images under $6n\pm1$. Across rectangles
-there are 80,183 start tests and 8,295,456 right-event tests, including
+there are 80,440 start tests and 8,326,017 right-event tests, including
 any repetitions. Grouping leaves 2,462 different interior counts.
-For $c=66688$ the largest distance is $7270300$ exactly.
-For **every other** count the comparison in §5 gives a lower bound
-strictly above $\alpha$. The least right-edge count surplus over the
-integer cutoff is 16. Thus every actual ratio is strictly above
-$\alpha_*$, proving (1) and nonattainment.
+Remove **only** the five specific triples $(c_i,p_i,q_i)$ in §7
+from the comparison, not the counts $c_i$ as a class. For each $c_i$
+the code finds the largest remaining distance separately; these are,
+in the order of §7, 7269908, 7269810, 7267639, 7270220 and 7270350.
+For every count the largest remaining distance passes the comparison
+in §5 strictly above $\alpha$. The least right-edge count surplus over
+the integer cutoff is 16. The five exceptional lower bounds are all
+at least $\alpha_*$ by the separate root isolations. Thus every actual
+ratio is strictly above $\alpha_*$, proving (1) and nonattainment.
 
 ## 5. Exact comparisons
 
@@ -222,9 +226,7 @@ has solution $v\equiv(\ell ((b\ell)\bmod12)-b)/12\bmod\ell$.
 The base mark uses $v\equiv(\ell-1)/2$; the divisor 3 only affects
 the base. An independent composite mask is decoded to counts and
 offsets. The two generated binary streams agree byte for byte for
-the three bands $j=32,33,34$ used at finer resolution than the
-published bins. The command in the README also allows the second
-sieve on all bands.
+all nine bands $32\le j\le40$, including the new top band.
 
 For each band, $n$ is the number of fine bins including a right halo.
 The raw entry in [bands.json](bands.json) is a SHA-256 digest
@@ -232,10 +234,12 @@ of $n$ consecutive pairs of little-endian unsigned 64-bit integers
 (count, sum of offsets). In each merged bin with fine-bin width $g$
 and constituent counts and sums $c_i,s_i$ indexed from 0, form
 $(\sum c_i,\sum(s_i+igc_i))$. The verifier checks each merged
-digest against the corresponding historical
+digest in [bands.json](bands.json). For $32\le j\le39$ those merged
+digests are the corresponding historical
 [count/offset SHA-256](../../../evidence/upper-cover.json)
 at [commit 0cc06a72](https://github.com/SHIN09-git/prime-sign-correlations/blob/0cc06a72f318fa7d8bebf88282b322a0a70e550f/evidence/upper-cover.json),
-including the halos. The computed totals include the halos too;
+including the halos. The $j=40$ band has no historical digest here;
+its two new sieve outputs are compared directly. The computed totals include the halos too;
 they are not disjoint prime-pair totals across bands.
 Hashes check consistency, not primality by themselves.
 Running the sieves is the arithmetic justification.
@@ -253,3 +257,129 @@ for the two prime-pair counts. The common-bin inclusion follows
 [the earlier mean-deficit note, p. 6](../Fixed-Branch-Mean-Deficit.pdf);
 the sharp part here uses the last possible right event for each
 interior count and the one-sided limit at the exceptional distance.
+
+
+## 7. The complete onset law
+
+The calculation gives more than a minimum. Let $\bar\alpha=4.556037$,
+and index these event pairs in order of the critical coefficient,
+**not** in order of height. Write $g_i=q_i-p_i$,
+$Y_i=H^{-1}(g_i)$ and $\beta_i=c_i/\mu(Y_i)$. The first row is
+the sharp event of (1).
+
+| $i$ | $p_i$ | $q_i$ | $c_i$ | $g_i$ | $\beta_i$ (truncated) |
+|---|---:|---:|---:|---:|---:|
+| 0 | 9543624793 | 9550895093 | 66688 | 7270300 | 4.556013887069 |
+| 1 | 9543624793 | 9550894963 | 66687 | 7270170 | 4.556014147964 |
+| 2 | 9543616471 | 9550884151 | 66668 | 7267680 | 4.556029694684 |
+| 3 | 9543624793 | 9550895191 | 66689 | 7270398 | 4.556030507149 |
+| 4 | 9543624793 | 9550895309 | 66690 | 7270516 | 4.556036576546 |
+
+**Pointwise theorem.** Throughout the range in (1), for every
+$0\le\alpha\le\bar\alpha$ the following is exact, with reversed and
+zero-length intervals interpreted as empty:
+
+$$
+\boxed{
+[\alpha\mu(X)-P(t,H(X))]_+
+=\sum_{i=0}^4 [\alpha\mu(X)-c_i]_+
+  \mathbf1_{[p_i,q_i-H(X))}(t).
+}
+\tag{2}
+$$
+
+At any fixed height at most one term can contribute, so for **every**
+$m>0$ we have
+
+$$
+\begin{aligned}
+D_{\alpha,m}(X)
+&=\frac1X\int_X^{2X}[\alpha\mu(X)-P(t,H(X))]_+^m\,dt\\
+&=\sum_{i=0}^4\frac{(g_i-H(X))_+}{X}\,[\alpha\mu(X)-c_i]_+^m.
+\end{aligned}
+\tag{3}
+$$
+
+Here $D_\alpha=D_{\alpha,2}$. The only active heights of row $i$
+are the open interval $\mu^{-1}(c_i/\alpha)<X<Y_i$ when $\alpha>\beta_i$;
+use the increasing branch $X>e$ of $\mu$. Thus the number of connected
+components in height is exactly the number of $\beta_i$ strictly
+below $\alpha$.
+
+**Proof.** The witness sieve and integer comparisons verify separately
+for every row:
+
+* $p_i,q_i$ are hits, with $c_i$ labels strictly between. There is no
+  other hit within 45 units immediately after $p_i$ or before $q_i$.
+* $\bar\alpha\mu(Y_i)<c_i+1$ and
+  $\bar\alpha\mu(H^{-1}(g_i-45))<c_i$.
+* $4771820000 < H^{-1}(g_i-45)<Y_i<4776000000<p_i$ and
+  $p_i+45<2\cdot4771820000$.
+
+See [witness.json](witness.json) for the event data and outward
+brackets. The second bullet uses the one-label test in the root
+isolation and the same integer comparison as §5 at $g_i-45$.
+The five strips $g_i-45<H(X)<g_i$ are disjoint. Each nonzero term
+of (2) lies in its strip. Its $t$ interval lies strictly inside
+$[X,2X]$, and its window counts exactly $c_i$ labels by the first
+bullet.
+
+Conversely, suppose a deficit is positive. Sections 3–4 force the
+second case of the event reduction and one of the five exceptional
+pairs, so its auxiliary start is $p_i\le t$, with $H(X)<g_i$ and
+$P(t,H(X))\ge c_i$. Since
+$\alpha\mu(X)<\bar\alpha\mu(Y_i)<c_i+1$ for positive $\alpha$,
+integer counts force equality. The right endpoint cannot reach
+$q_i$: this would add at least one hit, while by definition of the
+auxiliary start there is no lost hit in $(p_i,t]$. Thus
+$t<q_i-H(X)$ and (2) follows including its endpoint conventions.
+
+There is a sharp sense in which the list is indispensable. Using
+only rows 0 through 3, (2)–(3) hold for all $\alpha\le\beta_4$
+in the stated nonnegative range and fail for **every**
+$\alpha>\beta_4$, even beyond the verification range. Indeed,
+$g_4$ is the largest listed gap. Just below $Y_4$ the first four
+terms all vanish, yet row 4 gives a strictly positive deficit on a
+nonempty interval by its local witness. This is not a claim that no
+further pairs arise above $\bar\alpha$.
+
+## 8. Shape and order at each onset
+
+Each nonempty component of (3) has a unique maximizing height.
+Set $y=\log X$, $h(y)=e^{y/2}y^{3/2}$ and
+$b(y)=\alpha y^{-1/2}-c_i e^{-y/2}$. On that component,
+
+$$
+\log D_{\alpha,m}
+=\log(g_i-h(y))+(m/2-1)y+m\log b(y).
+$$
+
+Here $h''>0$, while $4b''(y)=3\alpha y^{-5/2}-c_i e^{-y/2}<0$
+since $y>20$ and $3\alpha\mu(X)<3(c_i+1)<y^2 c_i$.
+The two logged functions are positive and strictly concave, hence
+their logarithms are strictly concave. The deficit vanishes at the
+two ends, proving uniqueness.
+
+As $\alpha=\beta_i+\epsilon$ with $\epsilon\downarrow0$, write
+
+$$
+a_i=\frac{\mu(Y_i)}{\beta_i\mu'(Y_i)},\qquad
+K_{i,m}=\frac{H'(Y_i)a_i\mu(Y_i)^m}{Y_i}.
+$$
+
+In the scaled variable $v=(Y_i-X)/(a_i\epsilon)$, Taylor expansion of
+(3) gives, uniformly for bounded $v$,
+
+$$
+D_{\beta_i+\epsilon,m}(Y_i-a_i\epsilon v)
+=K_{i,m}\epsilon^{m+1}
+   \left[v_+(1-v)_+^m+o(1)\right].
+$$
+
+Indeed the support of the new component has $0<v<1+O(\epsilon)$.
+Consequently its peak has $v\to1/(m+1)$, with value asymptotic to
+$K_{i,m}m^m\epsilon^{m+1}/(m+1)^{m+1}$, and its integral in $X$ is
+asymptotic to $a_iK_{i,m}\epsilon^{m+2}/((m+1)(m+2))$.
+In particular the mean-square peak turns on **cubically**, and its
+integral in height turns on **quartically**. For $i>0$ these are local
+statements about the new component, not the maximum over earlier ones.
