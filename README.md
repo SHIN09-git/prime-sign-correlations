@@ -60,6 +60,23 @@ Here $\lambda(p^k)=\log p$ and $\lambda(q)=0$ elsewhere. The exact spectral trac
 
 **中文摘要**　从 3 开始累加，倍率 4 凭借对齐的 2 的幂先取得领先。倍率 6 最早依靠 $n$ 与 $6n\pm1$ 这样的素数幂配对追赶。本文无条件证明首次追平的延迟下界，并证明其精确常数与相应短区间的素数对渐近律等价。证明逆方向需要从追平位置恢复整段分布。对典型起点同样能做到这一点，在一个固定距离上取平均还能刻画全局素数对律。另取倍率 $2+1/X$，一个联合超额频率就能刻画索菲·热尔曼素数的完整计数渐近式。第三版另对从 $2^{14}$ 到 $2^{40}$ 的所有实数起点以整数证书给出上界。在 $[2^{30},2^{40}]$ 上统一系数为 0.770345。论文同时给出了密集窗口下的有限时间估计，并说明各结论所需的独立性条件。
 
+## Finite-width variance at zero lag
+
+Put $b=e^h$. For a zero $\rho=1/2+i\gamma$ as in §2, the window coefficient in §3 is $b_h(\gamma)=(b^\rho-1)/\rho$. The Mellin transform of [Crossley’s prime window](https://doi.org/10.5281/zenodo.24416358) satisfies
+
+$$
+H_b(\rho)=\frac{(b^\rho-1)(b^\rho-b)}{\rho(\rho-1)}
+=b^\rho\lvert b_h(\gamma)\rvert^2.
+$$
+
+Summing over both signs of the ordinates with multiplicity gives $V_h=L_b/\sqrt{b}$, where $L_b=\sum_\rho\lvert H_b(\rho)\rvert$. For $1\lt b\le 2$ the prime-power term in [Crossley’s formula](https://github.com/leecrossley/prime-window-all-widths/blob/v1.1.0/PROOF.md#the-zero-mass) vanishes, so the canonical variance is
+
+$$
+V_h=(b+1)\log(b+1)-(b-1)\log(b-1)+2(b-1)\log b-2b\log 2-(b-1)(\gamma_E+\log\pi).
+$$
+
+Expanding as $h\downarrow 0$ gives $c_0=1-\gamma_E-\log(2\pi)$ in §4, where $\gamma_E$ is Euler’s constant. The same coefficient appears in [Leung, Proposition 2.2](https://arxiv.org/pdf/2401.04000#page=5). Section 4 explains how repeated zeros would affect the observed logarithmic variance.
+
 ## Reproduce the computations
 
 Use Python 3.12 and the pinned Arb binding. The first two commands after installation compare an arithmetic trace with a sum over 22,491 positive zeros below 20,000 and a rigorous tail bound. They use a hash-pinned zero-bracket download. A local copy can be passed to the script. The other computations use sieves of integers.
