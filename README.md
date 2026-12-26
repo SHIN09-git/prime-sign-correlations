@@ -138,3 +138,9 @@ The Lean package pins Lean 4.24.0 and Mathlib. Its formal statements, build comm
 ~~~sh
 sha256sum -c SHA256SUMS
 ~~~
+
+## 授权 / License
+
+本项目有权许可的原创研究材料采用 [MITNC-1.1](LICENSE)。[授权说明](LICENSING.md)列出了适用版本和例外。
+
+See [license scope, exceptions and covered snapshots](LICENSING.md).
